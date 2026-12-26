@@ -3,18 +3,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1f6feb?style=for-the-badge" alt="Windows 10 e 11">
-  <img src="https://img.shields.io/badge/Vulkan-1.2%2B-a41e22?style=for-the-badge" alt="Vulkan">
-  <img src="https://img.shields.io/badge/60-FPS-f5a623?style=for-the-badge" alt="60 FPS">
-  <img src="https://img.shields.io/badge/Idioma-Portugu%C3%AAs%20%7C%20English-2ea043?style=for-the-badge" alt="Português e inglês">
-</p>
-
-<p align="center">
   <b>O primeiro Sly Cooper, do PlayStation 2, rodando direto no PC, sem emulador.</b>
+  <br>Windows 10 e 11 · Vulkan · 60 FPS · português e inglês
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>⬇️ Baixar</b></a> &nbsp;·&nbsp;
+  <a href="../../releases/latest">Baixar</a> &nbsp;·&nbsp;
   <a href="#como-jogar">Como jogar</a> &nbsp;·&nbsp;
   <a href="#controles">Controles</a> &nbsp;·&nbsp;
   <a href="#english">English</a>
@@ -27,11 +21,19 @@
   <img src="docs/img/jogo.webp" alt="Trechos do jogo: Paris, Mesa City, o pântano e o vulcão" width="80%">
 </p>
 
+## Por que fiz
+
+Esse jogo marcou a minha infância, na época do PS2. Eu queria jogar de novo no PC, em português, em tela larga e com a imagem mais limpa, sem perder o jeito do original. Foi daí que saiu este port.
+
+O que deu mais trabalho foi a imagem, porque o PS2 desenha de um jeito bem diferente de uma placa de vídeo de hoje. No caminho teve de tudo: cenário invisível, Sly invisível e uma fase que já abria jogando ele para fora do mapa.
+
+Se o Sly também fez parte da sua infância, espero que você goste de voltar para Paris com ele.
+
 ## O que é
 
-Este é um **port**: o código do jogo foi compilado para Windows, e as partes que conversavam com o PlayStation 2 (imagem, som, controle, disco e memory card) foram reescritas para o PC. A física, a câmera, as fases e os inimigos seguem a lógica do original.
+Este é um port: o código do jogo foi compilado para Windows, e as partes que conversavam com o PlayStation 2 (imagem, som, controle, disco e memory card) foram reescritas para o PC. A física, a câmera, as fases e os inimigos seguem a lógica do original.
 
-Este port usa como base a decompilação do jogo feita pela equipe **OpenThievius** ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). A parte que faz o jogo rodar no Windows foi escrita neste projeto.
+Este port usa como base a decompilação do jogo feita pela equipe OpenThievius ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). A parte que faz o jogo rodar no Windows foi escrita neste projeto.
 
 <p align="center">
   <img src="docs/img/comparacao.jpg" alt="A mesma cena no modo Original do PS2 e na Definitive Edition" width="100%">
@@ -46,16 +48,16 @@ Este port usa como base a decompilação do jogo feita pela equipe **OpenThieviu
 
 | | |
 |---|---|
-| 🖥️ **Imagem** | Resolução interna até 1920x1120 ou 2560x896, tela larga de verdade (16:10, 16:9, 21:9 e 32:9, com mais cenário dos lados), bordas e sombras lisas, nitidez e filtro CRT |
-| 🎨 **Texturas 4K e vídeos HD** | Feitos no seu PC, a partir do seu disco, com um botão e sem internet |
-| 🔊 **Som nítido** | Um filtro melhor que o do PS2: mais agudos e menos chiado |
-| 🇧🇷 **Português** | Menus, dicas e conversas, com legendas nas falas e nos vídeos da história |
-| 🖱️ **Mouse e teclado** | Câmera, miras e menus. As dicas do jogo mostram a tecla certa. Controles de Xbox, PlayStation e Switch também funcionam |
-| 💾 **Saves** | Continuar direto no último save, com cópias automáticas, exportar e importar |
-| 📷 **Modo Foto** | Câmera livre, zoom, brilho e cores |
-| 🏆 **22 conquistas** | Incluindo uma platina |
+| Imagem | Resolução interna até 1920x1120 ou 2560x896, tela larga de verdade (16:10, 16:9, 21:9 e 32:9, com mais cenário dos lados), bordas e sombras lisas, nitidez e filtro CRT |
+| Texturas 4K e vídeos HD | Feitos no seu PC, a partir do seu disco, com um botão e sem internet |
+| Som nítido | Um filtro melhor que o do PS2: mais agudos e menos chiado |
+| Português | Menus, dicas e conversas, com legendas nas falas e nos vídeos da história |
+| Mouse e teclado | Câmera, miras e menus. As dicas do jogo mostram a tecla certa. Controles de Xbox, PlayStation e Switch também funcionam |
+| Saves | Continuar direto no último save, com cópias automáticas, exportar e importar |
+| Modo Foto | Câmera livre, zoom, brilho e cores |
+| 22 conquistas | Incluindo uma platina |
 
-Prefere como era? A predefinição **Original do PS2** desliga tudo isso de uma vez.
+Prefere como era? A predefinição "Original do PS2" desliga tudo isso de uma vez.
 
 ## Galeria
 
@@ -80,9 +82,9 @@ Prefere como era? A predefinição **Original do PS2** desliga tudo isso de uma 
 
 ## Como jogar
 
-**Você precisa de:** Windows 10 ou 11, uma placa de vídeo com Vulkan e a `.iso` do seu disco americano (SCUS-97198).
+Você precisa de: Windows 10 ou 11, uma placa de vídeo com Vulkan e a `.iso` do seu disco americano (SCUS-97198).
 
-1. Baixe o **`Sly.Cooper.zip`** em [**Releases**](../../releases/latest) e extraia a pasta inteira.
+1. Baixe o **`Sly.Cooper.zip`** em [Releases](../../releases/latest) e extraia a pasta inteira.
 2. Coloque a sua `.iso` dentro dela. O jogo também procura em Downloads, e dá para arrastar o arquivo para a janela.
 3. Abra **`Sly Cooper.exe`**. Na primeira vez, ele ajuda a escolher o idioma, o disco e a qualidade.
 4. Clique em **Jogar**.
@@ -90,18 +92,18 @@ Prefere como era? A predefinição **Original do PS2** desliga tudo isso de uma 
 <p align="center"><img src="docs/img/launcher.jpg" alt="A tela inicial do launcher" width="80%"></p>
 
 > [!NOTE]
-> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Para abrir, clique em **Mais informações** e depois em **Executar assim mesmo**.
+> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
 
 ### Texturas 4K e vídeos HD (opcional)
 
-Deixe o visual mais nítido com um clique: na tela inicial, escolha **Instalar tudo em HD**. O launcher amplia as texturas e os vídeos do seu próprio disco, direto no seu PC e sem internet.
+Deixe o visual mais nítido com um clique: na tela inicial, escolha "Instalar tudo em HD". O launcher amplia as texturas e os vídeos do seu próprio disco, direto no seu PC e sem internet.
 
 | | |
 |---|---|
-| ⏱️ **Tempo** | Cerca de 15 minutos para as texturas e meia hora para os vídeos. Varia conforme a placa de vídeo |
-| 💽 **Espaço** | 10 GB livres |
-| ⏸️ **Pode parar** | Se fechar no meio, continua de onde estava |
-| 🔁 **Liga e desliga** | Volte ao visual original quando quiser, em **Configurações** |
+| Tempo | Cerca de 15 minutos para as texturas e meia hora para os vídeos. Varia conforme a placa de vídeo |
+| Espaço | 10 GB livres |
+| Pode parar | Se fechar no meio, continua de onde estava |
+| Liga e desliga | Volte ao visual original quando quiser, em Configurações |
 
 ### Configurações
 
@@ -112,7 +114,7 @@ Deixe o visual mais nítido com um clique: na tela inicial, escolha **Instalar t
   </tr>
 </table>
 
-Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **Original do PS2**) e ajuste o resto se quiser. Quase tudo também muda com o jogo aberto, em **Opções**.
+Comece por uma predefinição (PC Fraco, Recomendada, Máxima ou Original do PS2) e ajuste o resto se quiser. Quase tudo também muda com o jogo aberto, em Opções.
 
 ## Controles
 
@@ -133,7 +135,7 @@ Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **O
 | Tirar foto | `F12` | |
 | Tela cheia | `F11` | |
 
-Teclas e botões se trocam em **Opções > Controles**.
+Teclas e botões se trocam em Opções > Controles.
 
 ## Perguntas frequentes
 
@@ -148,7 +150,7 @@ O aviso aparece porque o programa não tem assinatura digital, que é paga. Baix
 <summary><b>O jogo não aceita a minha ISO</b></summary>
 <br>
 
-Precisa ser um arquivo `.iso` da versão **americana** (**SCUS-97198**). Formatos como `.bin`, `.chd` e `.cso` não são lidos. Se a versão estiver certa, use **Configurações > Jogo e arquivos > Conferir os arquivos** para saber se a cópia está estragada.
+Precisa ser um arquivo `.iso` da versão americana (SCUS-97198). Formatos como `.bin`, `.chd` e `.cso` não são lidos. Se a versão estiver certa, use Configurações > Jogo e arquivos > Conferir os arquivos para saber se a cópia está estragada.
 </details>
 
 <details>
@@ -162,7 +164,7 @@ As fases, os sons e os vídeos ficam em posições do disco que mudam de uma ver
 <summary><b>Está lento no meu PC</b></summary>
 <br>
 
-Em **Configurações**, escolha a predefinição **PC Fraco**. Também vale atualizar o driver da placa de vídeo.
+Em Configurações, escolha a predefinição PC Fraco. Também vale atualizar o driver da placa de vídeo.
 </details>
 
 <details>
@@ -181,7 +183,7 @@ Este projeto é só do primeiro jogo.
 
 ## Achou um defeito?
 
-[**Conte aqui**](../../issues/new/choose). Ajuda muito dizer a fase, a sua placa de vídeo e mandar uma foto (`F12`). Se o jogo fechou por erro, anexe o `falhas.txt`, que fica ao lado do executável.
+[Conte aqui](../../issues/new/choose). Ajuda muito dizer a fase, a sua placa de vídeo e mandar uma foto (`F12`). Se o jogo fechou por erro, anexe o `falhas.txt`, que fica ao lado do executável.
 
 ## Créditos
 
@@ -202,6 +204,8 @@ O código escrito para este port está sob a licença [MIT](LICENSE). Ela não v
 ## English
 
 **A native Windows port of the first Sly Cooper (PS2). No emulator.** It runs at 60 FPS with true widescreen, higher resolution, 4K textures and HD videos made on your own PC, clearer sound, mouse and keyboard, a photo mode and achievements, in English or Portuguese.
+
+This game was a big part of my childhood, back in the PS2 days. I wanted to play it again on PC, in widescreen and with a cleaner picture, without losing the feel of the original.
 
 This port is based on the decompilation of the game made by the **OpenThievius** team ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). The part that makes it run on Windows was written in this project.
 
