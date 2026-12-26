@@ -89,11 +89,14 @@ Prefere como era? A predefinição **Original do PS2** desliga tudo isso de uma 
 
 ### Texturas 4K e vídeos HD (opcional)
 
-Na tela inicial, escolha **Instalar tudo em HD**. As texturas e os vídeos são ampliados no seu computador, a partir do seu disco.
+Deixe o visual mais nítido com um clique: na tela inicial, escolha **Instalar tudo em HD**. O launcher amplia as texturas e os vídeos do seu próprio disco, direto no seu PC e sem internet.
 
-- Precisa de **10 GB livres**.
-- Numa RTX 3060, as texturas levam uns 15 minutos e os vídeos, meia hora. Placas mais fracas demoram mais.
-- Pode parar no meio: continua de onde estava.
+| | |
+|---|---|
+| ⏱️ **Tempo** | Cerca de 15 minutos para as texturas e meia hora para os vídeos. Varia conforme a placa de vídeo |
+| 💽 **Espaço** | 10 GB livres |
+| ⏸️ **Pode parar** | Se fechar no meio, continua de onde estava |
+| 🔁 **Liga e desliga** | Volte ao visual original quando quiser, em **Configurações** |
 
 ### Configurações
 
