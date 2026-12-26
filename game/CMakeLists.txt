@@ -70,7 +70,7 @@ set_target_properties(sly_game PROPERTIES CXX_STANDARD 20 CXX_EXTENSIONS ON)
 set(SDL3_DIR "${ROOT}/third_party/SDL3/i686-w64-mingw32")  # SDL3: pacote oficial MinGW
 enable_language(RC)  # o ícone do programa
 add_executable(sly_game_exe "${ROOT}/src/port/main.cpp" "${ROOT}/src/port/level_harness.cpp" "${ROOT}/src/port/app.rc")
-set_source_files_properties("${ROOT}/src/port/app.rc" PROPERTIES OBJECT_DEPENDS "${ROOT}/src/port/app.ico;${ROOT}/src/port/app.manifest;${ROOT}/src/port/launcher/fundo_livre.jpg;${ROOT}/src/port/launcher/logo.png;${ROOT}/src/port/launcher/conquistas.png;${ROOT}/src/port/movie_filter.bin")
+set_source_files_properties("${ROOT}/src/port/app.rc" PROPERTIES OBJECT_DEPENDS "${ROOT}/src/port/app.ico;${ROOT}/src/port/app.manifest;${ROOT}/src/port/launcher/fundo.jpg;${ROOT}/src/port/launcher/logo.png;${ROOT}/src/port/launcher/conquistas.png;${ROOT}/src/port/movie_filter.bin")
 add_custom_command(TARGET sly_game_exe POST_BUILD COMMAND "${CMAKE_COMMAND}" -E copy_if_different
   "${SDL3_DIR}/bin/SDL3.dll" "$<TARGET_FILE_DIR:sly_game_exe>")
 # As DLLs do compilador ao lado do executável (abre sem o PATH do run_game.bat) e a pasta de jogar atualizada.

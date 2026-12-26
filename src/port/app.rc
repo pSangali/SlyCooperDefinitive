@@ -3,7 +3,7 @@
 // 24 = RT_MANIFEST: textos do sistema em UTF-8, para pastas com acento.
 1 24 "app.manifest"
 // launcher.cpp: a cena da lua da abertura (tirada do próprio jogo) e o logotipo. 10 = RT_RCDATA.
-100 10 "launcher/fundo_livre.jpg"
+100 10 "launcher/fundo.jpg"
 101 10 "launcher/logo.png"
 // movie_enhance.cpp: os filtros dos vídeos.
 102 10 "movie_filter.bin"
