@@ -1,0 +1,28 @@
+#version 450
+// Envio do EE para a VRAM: a invocação i grava o pixel i do retângulo (ordem de linhas do GS).
+#extension GL_GOOGLE_include_directive : require
+layout(local_size_x = 256) in;
+#include "gs_common.glsl"
+layout(std430, binding = 1) readonly buffer Arena { uint arena[]; };
+layout(push_constant) uniform Push {
+    uint byteOffset;  // dados no arena, em bytes (múltiplo de 4)
+    uint pixels;      // pixels com dado
+    uint dbp, dbw, dpsm, dsax, dsay, w;
+    uint bits;        // 32, 24, 16, 8 ou 4
+} pc;
+
+uint ByteAt(uint b) { return (arena[(pc.byteOffset + b) >> 2] >> (((pc.byteOffset + b) & 3u) * 8u)) & 0xFFu; }
+
+void main()
+{
+    SetPlane(gl_WorkGroupID.z);
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.pixels) return;
+    uint v;
+    if (pc.bits == 32u) v = arena[(pc.byteOffset >> 2) + i];
+    else if (pc.bits == 24u) v = ByteAt(i * 3u) | (ByteAt(i * 3u + 1u) << 8) | (ByteAt(i * 3u + 2u) << 16);
+    else if (pc.bits == 16u) v = ByteAt(i * 2u) | (ByteAt(i * 2u + 1u) << 8);
+    else if (pc.bits == 8u) v = ByteAt(i);
+    else v = (ByteAt(i >> 1) >> ((i & 1u) * 4u)) & 0xFu;
+    WritePixel(pc.dpsm, pc.dbp, pc.dbw, pc.dsax + i % pc.w, pc.dsay + i / pc.w, v);
+}

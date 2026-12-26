@@ -1,0 +1,39 @@
+#version 450
+// Carga de CLUT: a vaga dst recebe a vaga src com as cores lidas da VRAM por cima (CSM1 ou CSM2).
+// Com entries = 0 só copia a vaga (a CPU usa isso para trazer a vaga atual para a 0).
+#extension GL_GOOGLE_include_directive : require
+layout(local_size_x = 256) in;
+#include "gs_common.glsl"
+layout(std430, binding = 2) buffer Cluts { uint clut[]; };
+layout(push_constant) uniform Push {
+    uint dst, src;
+    uint entries;     // 256 (8 bits), 16 (4 bits) ou 0 (só copia a vaga: compactação no fim da lista)
+    uint clutPsm, cbp, csm, base;
+    uint cbw, cou, cov;  // CSM2
+} pc;
+
+void main()
+{
+    uint i = gl_GlobalInvocationID.x;  // 0..255: posição na vaga
+    uint entries = pc.entries;
+    uint k = (i - pc.base) & 0xFFu;    // índice da cor carregada nesta posição
+    uint value = clut[pc.src * 256u + i];
+    if (k < entries) {
+        uint raw;
+        if (pc.csm == 0u) {
+            uint x, y;
+            if (entries == 256u) {
+                uint j = (k & 0xE7u) | ((k & 0x08u) << 1) | ((k & 0x10u) >> 1);
+                x = j & 15u; y = j >> 4;
+            } else {
+                x = k & 7u; y = k >> 3;
+            }
+            raw = ReadPixel(pc.clutPsm, pc.cbp, 1u, x, y);
+        } else {
+            raw = ReadPixel(pc.clutPsm, pc.cbp, pc.cbw, pc.cou + k, pc.cov);
+        }
+        value = pc.clutPsm == kPsmCt32 ? raw : Expand16(raw, 0u, 0u, false);
+    }
+    barrier();
+    clut[pc.dst * 256u + i] = value;
+}

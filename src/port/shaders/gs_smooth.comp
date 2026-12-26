@@ -1,0 +1,56 @@
+#version 450
+// Bordas lisas do quadro exibido. O PS2 suavizava o contorno das letras, das molduras e do Binocucom (AA1); aqui, em resolução
+// alta, o quadro inteiro passa por uma busca de bordas (a ideia do FXAA): onde há um degrau de brilho, mede-se o comprimento
+// dele na linha ou coluna e mistura-se o vizinho na proporção em que a borda ideal corta o pixel.
+// Entrada: display[0, w*h); saída: display[w*h, 2*w*h).
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(std430, binding = 4) buffer Display { uint display[]; };
+layout(push_constant) uniform Push { uint w, h; } pc;
+
+const float kMinContrast = 0.025, kContrast = 0.11;
+const int kReach = 24;
+
+uint At(ivec2 p)
+{
+    p = clamp(p, ivec2(0), ivec2(pc.w, pc.h) - 1);
+    return display[uint(p.y) * pc.w + uint(p.x)];
+}
+float Luma(uint c) { return dot(vec3(unpackUnorm4x8(c).rgb), vec3(0.299, 0.587, 0.114)); }
+float LumaAt(ivec2 p) { return Luma(At(p)); }
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (p.x >= int(pc.w) || p.y >= int(pc.h)) return;
+    uint center = At(p);
+    uint result = center;
+    float m = Luma(center), n = LumaAt(p + ivec2(0, -1)), s = LumaAt(p + ivec2(0, 1)), w = LumaAt(p + ivec2(-1, 0)), e = LumaAt(p + ivec2(1, 0));
+    float hi = max(m, max(max(n, s), max(w, e))), lo = min(m, min(min(n, s), min(w, e))), range = hi - lo;
+    if (range >= max(kMinContrast, hi * kContrast)) {
+        float nw = LumaAt(p + ivec2(-1, -1)), ne = LumaAt(p + ivec2(1, -1)), sw = LumaAt(p + ivec2(-1, 1)), se = LumaAt(p + ivec2(1, 1));
+        float flat_ = 2.0 * abs(n + s - 2.0 * m) + abs(ne + se - 2.0 * e) + abs(nw + sw - 2.0 * w);
+        float tall = 2.0 * abs(w + e - 2.0 * m) + abs(nw + ne - 2.0 * n) + abs(sw + se - 2.0 * s);
+        bool horizontal = flat_ >= tall;
+        ivec2 across = horizontal ? ivec2(0, 1) : ivec2(1, 0), along = horizontal ? ivec2(1, 0) : ivec2(0, 1);
+        float a = horizontal ? n : w, b = horizontal ? s : e;
+        if (abs(a - m) >= abs(b - m)) { across = -across; b = a; }  // o lado do degrau maior
+        float middle = (m + b) * 0.5, step_ = abs(b - m), limit = step_ * 0.25;
+        // Até onde a borda segue para cada lado.
+        int d0 = kReach, d1 = kReach;
+        float end0 = 0.0, end1 = 0.0;
+        for (int i = 1; i <= kReach; i++) {
+            end0 = (LumaAt(p - along * i) + LumaAt(p - along * i + across)) * 0.5 - middle;
+            if (abs(end0) >= limit) { d0 = i; break; }
+        }
+        for (int i = 1; i <= kReach; i++) {
+            end1 = (LumaAt(p + along * i) + LumaAt(p + along * i + across)) * 0.5 - middle;
+            if (abs(end1) >= limit) { d1 = i; break; }
+        }
+        float nearEnd = d0 <= d1 ? end0 : end1;
+        float blend = 0.0;
+        // Só do lado em que a borda ideal invade este pixel.
+        if (abs(nearEnd) >= limit && (nearEnd < 0.0) != (m < middle)) blend = 0.5 - (float(min(d0, d1)) - 0.5) / float(d0 + d1 - 1);
+        if (blend > 0.0) result = packUnorm4x8(mix(unpackUnorm4x8(center), unpackUnorm4x8(At(p + across)), blend));
+    }
+    display[pc.w * pc.h + uint(p.y) * pc.w + uint(p.x)] = result | 0xFF000000u;
+}

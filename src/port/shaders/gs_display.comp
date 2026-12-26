@@ -1,0 +1,64 @@
+#version 450
+// Quadro exibido: os circuitos de leitura 1 e 2 (PMODE/DISPFB/DISPLAY) compostos como em
+// GsReadDisplay (src/port/gs_display.cpp), em RGBA8 no binding 4, w x h pixels do PS2 (kScaleX x kScaleY vezes isso na saída: um plano por posição).
+#extension GL_GOOGLE_include_directive : require
+layout(local_size_x = 16, local_size_y = 16) in;
+#include "gs_common.glsl"
+#include "gs_show.glsl"
+layout(std430, binding = 4) buffer Display { uint display[]; };
+layout(push_constant) uniform Push {
+    uint fbp1, fbw1, psm1, dxy1, wh1;   // circuito 1: base, largura, formato, DBX|DBY<<16, w|h<<16
+    uint fbp2, fbw2, psm2, dxy2, wh2;   // circuito 2
+    uint flags;                         // 1 c1, 2 c2, 4 MMOD, 8 SLBG, ALP nos bits 8..15
+    uint bgc;
+    uint outWh;                         // w|h<<16 do quadro
+    float power; uint fps; float aspect;  // gs_show.glsl
+} pc;
+
+uint ToRgba(uint psm, uint raw)
+{
+    if (psm == kPsmCt16 || psm == kPsmCt16S) {
+        uint r = (raw & 0x1Fu) << 3, g = ((raw >> 5) & 0x1Fu) << 3, b = ((raw >> 10) & 0x1Fu) << 3;
+        return r | (g << 8) | (b << 16) | ((raw & 0x8000u) != 0u ? 0x80000000u : 0u);
+    }
+    if (psm == kPsmCt24) return raw | 0x80000000u;
+    return raw;
+}
+
+uint ReadCircuit(uint fbp, uint fbw, uint psm, uint dxy, uint wh, uint x, uint y)
+{
+    if (x >= (wh & 0xFFFFu) || y >= (wh >> 16)) return 0u;
+    return ToRgba(psm, ReadPixel(psm, fbp, fbw, ((dxy & 0xFFFFu) + x) & 2047u, ((dxy >> 16) + y) & 2047u));
+}
+
+void main()
+{
+    uint x = gl_GlobalInvocationID.x, y = gl_GlobalInvocationID.y;
+    uint w = pc.outWh & 0xFFFFu, h = pc.outWh >> 16;
+    if (x >= w * kScaleX || y >= h * kScaleY) return;
+    uint outIndex = y * w * kScaleX + x;
+    uvec2 at = uvec2(x, y);
+    // A última linha do PS2 só é desenhada até o meio (o quadro do jogo acaba em meia linha): em resolução alta o resto dela
+    // mostraria o que há na memória depois da imagem. Repete a linha boa de cima.
+    if (kScaleY > 1u && y >= (h - 1u) * kScaleY) y = (h - 1u) * kScaleY - 1u;
+    SetPlane((y % kScaleY) * kScaleX + x % kScaleX);
+    x /= kScaleX;
+    y /= kScaleY;
+    bool on1 = (pc.flags & 1u) != 0u, on2 = (pc.flags & 2u) != 0u;
+    uint outv;
+    if (on1 && on2) {
+        uint p1 = ReadCircuit(pc.fbp1, pc.fbw1, pc.psm1, pc.dxy1, pc.wh1, x, y);
+        uint p2 = (pc.flags & 8u) != 0u ? pc.bgc : ReadCircuit(pc.fbp2, pc.fbw2, pc.psm2, pc.dxy2, pc.wh2, x, y);
+        uint a = (pc.flags & 4u) != 0u ? (pc.flags >> 8) & 0xFFu : min((p1 >> 24) * 2u, 255u);
+        outv = 0u;
+        for (uint sh = 0u; sh < 24u; sh += 8u) {
+            uint v = (((p1 >> sh) & 0xFFu) * a + ((p2 >> sh) & 0xFFu) * (255u - a)) / 255u;
+            outv |= min(v, 255u) << sh;
+        }
+    } else if (on1) {
+        outv = ReadCircuit(pc.fbp1, pc.fbw1, pc.psm1, pc.dxy1, pc.wh1, x, y);
+    } else {
+        outv = ReadCircuit(pc.fbp2, pc.fbw2, pc.psm2, pc.dxy2, pc.wh2, x, y);
+    }
+    display[outIndex] = Show(outv | 0xFF000000u, at, uvec2(w * kScaleX, h * kScaleY), pc.power, pc.fps, pc.aspect);
+}

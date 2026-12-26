@@ -1,0 +1,30 @@
+#version 450
+// Um aviso por cima do quadro (port_overlay.h): imagem RGBA, com o alfa à parte, esticada no retângulo pedido.
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(std430, binding = 4) buffer Display { uint display[]; };
+layout(push_constant) uniform Push { uint w, h, frame; int left, top; float x0, y0, x1, y1; uint imageW, imageH, image; float alpha; } pc;
+
+vec4 At(ivec2 p)  // fora dela, transparente; com a cor já multiplicada pelo alfa
+{
+    if (p.x < 0 || p.y < 0 || p.x >= int(pc.imageW) || p.y >= int(pc.imageH)) return vec4(0.0);
+    vec4 c = unpackUnorm4x8(display[pc.image + uint(p.y) * pc.imageW + uint(p.x)]);
+    return vec4(c.rgb * c.a, c.a);
+}
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy) + ivec2(pc.left, pc.top);
+    if (p.x < 0 || p.y < 0 || p.x >= int(pc.w) || p.y >= int(pc.h)) return;
+    vec2 step_ = vec2(pc.imageW, pc.imageH) / vec2(pc.x1 - pc.x0, pc.y1 - pc.y0);
+    // Quatro amostras por ponto: em resolução baixa a imagem encolhe até 2,4 vezes.
+    vec4 c = vec4(0.0);
+    for (int k = 0; k < 4; k++) {
+        vec2 q = (vec2(p) + vec2(0.25 + 0.5 * float(k & 1), 0.25 + 0.5 * float(k >> 1)) - vec2(pc.x0, pc.y0)) * step_ - 0.5, f = fract(q);
+        ivec2 i = ivec2(floor(q));
+        c += mix(mix(At(i), At(i + ivec2(1, 0)), f.x), mix(At(i + ivec2(0, 1)), At(i + ivec2(1, 1)), f.x), f.y) * 0.25;
+    }
+    c *= pc.alpha;
+    if (c.a <= 0.0) return;
+    uint at = pc.frame + uint(p.y) * pc.w + uint(p.x);
+    display[at] = packUnorm4x8(vec4(unpackUnorm4x8(display[at]).rgb * (1.0 - c.a) + c.rgb, 1.0));
+}

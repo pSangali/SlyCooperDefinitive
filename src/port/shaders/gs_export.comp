@@ -1,0 +1,21 @@
+#version 450
+// SlyCooperDefinitive — leva de volta para a VRAM (os planos) blocos de 8x8 pixels de uma imagem em alta.
+// Cada grupo faz um bloco de um plano: as 64 palavras dele são vizinhas na memória.
+#extension GL_GOOGLE_include_directive : require
+#extension GL_EXT_samplerless_texture_functions : require
+layout(local_size_x = 8, local_size_y = 8) in;
+#include "gs_common.glsl"
+#include "gs_fill.glsl"
+layout(set = 1, binding = 0) uniform texture2D image;
+layout(push_constant) uniform Push { uint bp, bw, depth, blockX, blockY; } pc;
+
+void main()
+{
+    uint plane = gl_WorkGroupID.z;
+    SetPlane(plane);
+    uvec2 pixel = (uvec2(pc.blockX, pc.blockY) + gl_WorkGroupID.xy) * 8u + gl_LocalInvocationID.xy;
+    ivec2 at = ivec2(pixel * uvec2(kScaleX, kScaleY) + uvec2(plane % kScaleX, plane / kScaleX));
+    vec4 v = texelFetch(image, at, 0);
+    if (pc.depth != 0u) WritePixel(kPsmZ32, pc.bp, pc.bw, pixel.x, pixel.y, uint(v.x * float(kFillZMax) + 0.5));
+    else WritePixel(kPsmCt32, pc.bp, pc.bw, pixel.x, pixel.y, packUnorm4x8(v));
+}

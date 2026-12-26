@@ -1,0 +1,12 @@
+# Dados do jogo e builds: nunca versionar
+work/
+build/
+third_party/
+*.iso
+__pycache__/
+toolchain/
+saves/
+textures/
+videos/
+jogo/
+distribuir/

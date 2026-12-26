@@ -1,0 +1,59 @@
+#version 450
+// O acabamento do quadro, por cima do que o jogo desenhou (PortFinish, port_video.h): nitidez, filtro CRT e as cores do Modo Foto.
+// Só roda quando algum está ligado. Entrada: display[src, w*h); saída: display[dst, outW*outH), que só tem outro tamanho no CRT.
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(std430, binding = 4) buffer Display { uint display[]; };
+layout(push_constant) uniform Push { uint w, h, src, outW, outH, dst; float sharpness, brightness, contrast, saturation, crt; } pc;
+
+vec3 At(ivec2 p)
+{
+    p = clamp(p, ivec2(0), ivec2(pc.w, pc.h) - 1);
+    return unpackUnorm4x8(display[pc.src + uint(p.y) * pc.w + uint(p.x)]).rgb;
+}
+float Luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+
+// Realça a diferença para os vizinhos, sem passar do mais claro e do mais escuro deles: não cria halo.
+vec3 Sharp(ivec2 p)
+{
+    vec3 m = At(p), n = At(p + ivec2(0, -1)), s = At(p + ivec2(0, 1)), l = At(p + ivec2(-1, 0)), r = At(p + ivec2(1, 0));
+    vec3 lo = min(m, min(min(n, s), min(l, r))), hi = max(m, max(max(n, s), max(l, r)));
+    vec3 room = sqrt(clamp(min(lo, 1.0 - hi) / max(hi, 1e-4), 0.0, 1.0));  // perto do preto e do branco, menos
+    float spread = Luma(hi - lo);
+    float amount = pc.sharpness * mix(1.5, 0.5, clamp(spread * 3.0, 0.0, 1.0)) * (0.4 + 0.6 * Luma(room));
+    return clamp(m + (m - (n + s + l + r) * 0.25) * amount, lo - 0.03 * pc.sharpness, hi + 0.03 * pc.sharpness);
+}
+
+vec3 Smooth(vec2 at)  // bilinear; at em pontos da entrada
+{
+    vec2 q = at - 0.5, f = fract(q);
+    ivec2 i = ivec2(floor(q));
+    return mix(mix(At(i), At(i + ivec2(1, 0)), f.x), mix(At(i + ivec2(0, 1)), At(i + ivec2(1, 1)), f.x), f.y);
+}
+
+// Uma TV de tubo: 224 linhas de luz, mais grossas onde a imagem é clara, e as tiras de fósforo.
+vec3 Tube(ivec2 p)
+{
+    vec2 uv = (vec2(p) + 0.5) / vec2(pc.outW, pc.outH);
+    vec2 at = uv * vec2(pc.w, pc.h);
+    float dx = float(pc.w) / 640.0;
+    vec3 c = Smooth(at) * 0.5 + (Smooth(at - vec2(dx, 0.0)) + Smooth(at + vec2(dx, 0.0))) * 0.25;
+    c = pow(c, vec3(2.2));
+    float beam = 0.5 + 0.5 * cos(6.2831853 * (uv.y * 224.0 + 0.5));
+    vec3 dark = mix(vec3(0.38), vec3(0.8), sqrt(c));
+    c *= mix(dark, vec3(1.0), beam);
+    vec3 strip = vec3(0.8);
+    strip[p.x % 3] = 1.15;
+    c *= strip * 1.35;
+    return pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2));
+}
+
+void main()
+{
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (p.x >= int(pc.outW) || p.y >= int(pc.outH)) return;
+    vec3 c = pc.crt != 0.0 ? Tube(p) : pc.sharpness != 0.0 ? Sharp(p) : At(p);
+    if (pc.brightness != 0.0) c = pow(max(c, 0.0), vec3(exp2(-pc.brightness)));
+    if (pc.contrast != 0.0) c = (c - 0.5) * exp2(pc.contrast) + 0.5;
+    if (pc.saturation != 0.0) c = mix(vec3(Luma(c)), c, 1.0 + pc.saturation);
+    display[pc.dst + uint(p.y) * pc.outW + uint(p.x)] = packUnorm4x8(vec4(clamp(c, 0.0, 1.0), 1.0));
+}

@@ -1,0 +1,27 @@
+# Novo jogo até o controle livre na primeira fase (cartão emulado vazio). Precisa de SLY_SKIP_MOVIES=1.
+# A "entrada 1" que start_first_level.txt alcança é o mundo da tela de título (demonstração em sobrevoo);
+# aqui o START pula a demonstração, o START seguinte começa o novo jogo e os CROSS passam a conversa
+# de abertura. Ao fim o jogador anda: SLY_POS_LOG=20 mostra a posição mudando de 4300 em diante.
+200 6 START
+300 6 CROSS
+700 6 START
+1500 6 START
+1800 6 CROSS
+1920 6 CROSS
+2040 6 CROSS
+2160 6 CROSS
+2280 6 CROSS
+2400 6 CROSS
+2520 6 CROSS
+2640 6 CROSS
+2760 6 CROSS
+2880 6 CROSS
+3000 6 CROSS
+3120 6 CROSS
+3240 6 CROSS
+3360 6 CROSS
+3480 6 CROSS
+3600 6 CROSS
+4300 120 lx=128 ly=0
+4420 1 lx=128 ly=128
+4500 1 lx=128

@@ -1,0 +1,83 @@
+﻿SLY COOPER 1 - VERSAO 1.1 PARA PC
+=================================
+
+COMO JOGAR
+  Abra "Sly Cooper.exe" e escolha "Jogar". Na mesma tela dá para trocar o disco e mudar as
+  configurações de imagem.
+  O jogo procura sozinho o disco (.iso) nesta pasta e em Downloads. Se não achar, use
+  "Escolher o disco" ou arraste o arquivo para a tela. Precisa ser a versão americana (SCUS-97198).
+  Precisa de Windows 10 ou 11 e de uma placa de vídeo com Vulkan.
+
+TECLAS PADRÃO (mudam no jogo: Options > Controls)
+  WASD ............ andar              Mouse / IJKL ...... câmera
+  Espaço .......... X (pular)          Setas ............. direcional
+  U / botão esq. .. quadrado (bengala) O / botão dir. .... círculo (movimento de ladrão)
+  P / botão meio .. triângulo (poder)  Q e E ............. L1 e R1
+  1 e 3 ........... L2 e R2            Enter ou Esc ...... START
+  Backspace ....... SELECT             F11 ............... tela cheia
+  F10 ............. Modo Foto          F12 ............... tirar foto
+  Controles de Xbox, PlayStation e Switch também funcionam.
+
+IMAGEM
+  Tudo em HD (opcional): "Instalar tudo em HD", na primeira tela. Faz as texturas em 4K e os
+  vídeos em HD a partir do seu disco, neste computador, sem internet. Precisa de 10 GB livres. As
+  texturas levam uns 15 minutos numa RTX 3060, e os vídeos, meia hora; numa placa mais fraca,
+  demora mais. Se parar no meio, continua depois. Enquanto os vídeos não ficam prontos, o jogo
+  melhora os do disco na hora.
+  "Texturas 4K" e "Vídeos HD" ligam e desligam em "Configurações".
+  "Configurações", na primeira tela, ou Options > Video, dentro do jogo.
+  Predefinição .......... só na primeira tela: PC Fraco, Recomendada, Máxima ou
+                          Original do PS2 (4:3, na resolução do PS2, sem melhorias)
+  Filtro CRT ............ a imagem de uma TV de tubo
+  Nitidez ............... de 0 a 10; 0 é a imagem do jogo
+  Rastro de Movimento ... desligado, a imagem fica mais nítida em movimento
+  Brilho ................ de 0 a 10; 5 é a imagem do jogo
+  Mostrar FPS ........... o normal é 60
+
+CONTINUAR
+  Na primeira tela, "Continuar" abre o jogo direto no último save, sem os vídeos da abertura. Para
+  abrir outro: Saves, escolha o save, "Jogar este save".
+
+SAVES
+  Em "Saves", na primeira tela: o progresso de cada um e de cada fase, e também restaurar uma
+  cópia antiga, exportar para um arquivo e importar. O save que estava no lugar é sempre
+  guardado antes, com as outras cópias.
+
+FOTOS
+  F12 tira uma foto a qualquer hora. F10, ou os dois analógicos do controle apertados juntos,
+  abre o Modo Foto: o jogo para, a câmera fica livre e dá para mudar o zoom, o brilho, o
+  contraste e as cores. As fotos ficam na pasta "fotos", e aparecem em "Fotos", na primeira tela.
+  Lá dá para ver em tela inteira e apagar (vão para a Lixeira do Windows).
+
+CONQUISTAS
+  Em "Conquistas", na primeira tela. O que o save já tem conta desde o começo; inimigos,
+  moedas e mortes são contados a partir desta versão.
+  A última é a platina: sai quando você tiver todas as outras,
+  e muda o fundo da primeira tela.
+
+SOM
+  Volumes da música, dos efeitos e das falas, de 0 a 10: "Som e idioma", na primeira tela, ou
+  Options > Volume, dentro do jogo. O som dos vídeos da história segue o volume das falas.
+
+INÍCIO
+  Para o jogo abrir direto, ponha "Abrir por esta tela" em "Não". Para ela voltar, segure Shift
+  ao abrir o jogo.
+
+ARQUIVOS DESTA PASTA
+  saves ........... seus jogos salvos (cópias antigas em saves\_copias). NÃO APAGUE.
+  input.ini ....... teclas e botões
+  video.ini ....... opções de imagem e de som
+  estatisticas.ini  conquistas, tempo jogado e contagens
+  fotos ........... as fotos que você tirou
+  iso.txt ......... o disco que você escolheu
+  jogo.log ........ mensagens da última vez que o jogo abriu
+  falhas.txt ...... o que aconteceu, se o jogo fechou por erro
+
+SE ALGO PARECER ERRADO
+  Controle: Configurações > Controles > "Testar o controle" mostra cada botão e a vibração.
+  Configurações > Jogo e arquivos > "Conferir os arquivos" lê o disco, as texturas e os vídeos e
+  diz se há algum estragado. "Restaurar o padrão" volta todas as configurações, sem tocar nos saves.
+
+LEVAR PARA OUTRO COMPUTADOR
+  Copie esta pasta com o arquivo .iso dentro. As texturas e os vídeos em HD são opcionais: para
+  levá-los, copie também as pastas "textures" e "videos" para dentro desta.

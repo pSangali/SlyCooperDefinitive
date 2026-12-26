@@ -1,0 +1,8 @@
+* text=auto
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.bin binary
+src/port/icons_data.inc linguist-generated
