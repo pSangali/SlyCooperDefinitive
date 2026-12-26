@@ -17,7 +17,6 @@
   <a href="../../releases/latest"><b>⬇️ Baixar</b></a> &nbsp;·&nbsp;
   <a href="#como-jogar">Como jogar</a> &nbsp;·&nbsp;
   <a href="#controles">Controles</a> &nbsp;·&nbsp;
-  <a href="#compilar">Compilar</a> &nbsp;·&nbsp;
   <a href="#english">English</a>
 </p>
 
@@ -85,7 +84,7 @@ Prefere como era? A predefinição **Original do PS2** desliga tudo isso de uma 
 <p align="center"><img src="docs/img/launcher.jpg" alt="A tela inicial do launcher" width="80%"></p>
 
 > [!NOTE]
-> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Se preferir não confiar no executável pronto, o código está todo aqui para [compilar](#compilar).
+> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Para abrir, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
 ### Texturas 4K e vídeos HD (opcional)
 
@@ -129,34 +128,6 @@ Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **O
 | Tela cheia | `F11` | |
 
 Teclas e botões se trocam em **Opções > Controles**.
-
-## Compilar
-
-<details>
-<summary><b>Passo a passo</b></summary>
-
-<br>
-
-Instale [CMake](https://cmake.org/download/) 3.25 ou mais novo, [Ninja](https://ninja-build.org/), [Python](https://www.python.org/) 3.11 ou mais novo, Git e o [SDK do Vulkan](https://vulkan.lunarg.com/) (na pasta padrão, `C:\VulkanSDK`). Depois, na raiz do repositório:
-
-1. **Compilador:** baixe o [llvm-mingw 20261215](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215) (`ucrt-x86_64`) e extraia em `toolchain/llvm-mingw-20261215-ucrt-x86_64`.
-2. **SDL3:** baixe o `SDL3-devel-3.4.22-mingw.tar.gz` em [SDL 3.4.22](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22) e copie a pasta `i686-w64-mingw32` e o `LICENSE.txt` para `third_party/SDL3`.
-3. **Decompilação**, na versão usada aqui, e a compilação, no PowerShell:
-
-```powershell
-git clone https://github.com/OpenThievius/sly1-decomp.git third_party/sly1-decomp
-git -C third_party/sly1-decomp checkout ba65811f65e5bbf8e70cec5fbec7ec554d6fc459
-
-cmake -S game -B build/game32 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo "-DCMAKE_TOOLCHAIN_FILE=$PWD/cmake/i686-mingw.cmake"
-cmake --build build/game32
-scripts/montar_jogo.bat
-```
-
-O jogo fica em `jogo/Sly Cooper.exe`. Para os testes, aponte `SLY_ISO` para a sua ISO e rode `ctest --test-dir build/game32`.
-
-Para ampliar texturas e vídeos, o launcher usa o [Real-ESRGAN ncnn Vulkan](https://github.com/xinntao/Real-ESRGAN), que já vem no zip de Releases. Sem ele, o jogo funciona e só o botão "Instalar tudo em HD" não aparece.
-
-</details>
 
 ## Créditos
 
