@@ -128,16 +128,6 @@ Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **O
 
 Teclas e botões se trocam em **Opções > Controles**.
 
-## Situação
-
-As 46 fases abrem e rodam a 58-60 FPS numa RTX 3060, e os chefes foram testados. O que ainda falta:
-
-- [ ] Alguém jogar a campanha inteira, do início ao fim
-- [ ] Testar em placas AMD e Intel
-- [ ] Testar o formato 21:9 em todas as fases
-
-Achou um defeito? Abra uma [issue](../../issues) com a fase, uma foto (`F12`) e, se o jogo fechou, o arquivo `falhas.txt` que fica ao lado do executável.
-
 ## Como funciona
 
 ```mermaid
