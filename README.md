@@ -1,3 +1,5 @@
+**Português** | [English](README.en.md)
+
 <p align="center">
   <img src="docs/img/capa-mesa-city.jpg" alt="Sly Cooper and the Thievius Raccoonus: Definitive Edition, port nativo para Windows" width="100%">
 </p>
@@ -11,8 +13,7 @@
   <a href="../../releases/latest">Baixar</a> &nbsp;·&nbsp;
   <a href="#como-jogar">Como jogar</a> &nbsp;·&nbsp;
   <a href="#controles">Controles</a> &nbsp;·&nbsp;
-  <a href="docs/COMPILAR.md">Compilar</a> &nbsp;·&nbsp;
-  <a href="README.en.md">English</a>
+  <a href="docs/COMPILAR.md">Compilar</a>
 </p>
 
 > [!IMPORTANT]
