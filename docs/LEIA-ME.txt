@@ -21,7 +21,7 @@ TECLAS PADRÃO (mudam no jogo: Options > Controls)
 IMAGEM
   Tudo em HD (opcional): "Instalar tudo em HD", na primeira tela. Faz as texturas em 4K e os
   vídeos em HD a partir do seu disco, neste computador, sem internet. Precisa de 10 GB livres. As
-  texturas levam uns 15 minutos numa RTX 3060, e os vídeos, meia hora; numa placa mais fraca,
+  texturas levam uns 15 minutos, e os vídeos, meia hora; numa placa de vídeo mais fraca,
   demora mais. Se parar no meio, continua depois. Enquanto os vídeos não ficam prontos, o jogo
   melhora os do disco na hora.
   "Texturas 4K" e "Vídeos HD" ligam e desligam em "Configurações".

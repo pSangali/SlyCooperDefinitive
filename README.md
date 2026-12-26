@@ -181,6 +181,6 @@ Projeto de fã, gratuito e não oficial. *Sly Cooper* é marca da Sony Interacti
 2. Put your `.iso` inside it.
 3. Open **`Sly Cooper.exe`**, pick your language and select **Play**.
 
-All 46 levels load and run at 58-60 FPS on an RTX 3060, but nobody has played the whole campaign from start to finish yet, and AMD and Intel cards are untested. Bug reports are welcome in [Issues](../../issues).
+All 46 levels load and run at 58-60 FPS on the test PC, but nobody has played the whole campaign from start to finish yet, and AMD and Intel cards are untested. Bug reports are welcome in [Issues](../../issues).
 
 Fan-made, free and unofficial. *Sly Cooper* is a trademark of Sony Interactive Entertainment. Neither Sony nor Sucker Punch Productions is affiliated with or endorses this project.

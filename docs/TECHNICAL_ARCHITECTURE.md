@@ -36,7 +36,7 @@ Por que não as outras opções:
 
 ## Tecnologias
 - C++20, CMake + Ninja. Código do jogo: Clang 19, alvo i686-w64-windows-gnu (ver acima). Ferramentas: MSVC.
-- Vulkan 1.3: recomendado em vez de D3D12 por portabilidade, RenderDoc e SPIR-V. A GPU do PC é uma RTX 3060.
+- Vulkan 1.3: recomendado em vez de D3D12 por portabilidade, RenderDoc e SPIR-V.
 - SDL3 para janela, entrada (XInput/DS4/DualSense) e áudio.
 - Python 3.11 para as ferramentas de extração (já instalado).
 
