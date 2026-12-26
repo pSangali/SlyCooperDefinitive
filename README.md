@@ -31,6 +31,8 @@
 
 Este é um **port**: o código do jogo foi compilado para Windows, e as partes que conversavam com o PlayStation 2 (imagem, som, controle, disco e memory card) foram reescritas para o PC. A física, a câmera, as fases e os inimigos seguem a lógica do original.
 
+Este port usa como base a decompilação do jogo feita pela equipe **OpenThievius** ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). A parte que faz o jogo rodar no Windows foi escrita neste projeto.
+
 <p align="center">
   <img src="docs/img/comparacao.jpg" alt="A mesma cena no modo Original do PS2 e na Definitive Edition" width="100%">
   <br><sub>A mesma cena, no mesmo instante. À esquerda, a predefinição "Original do PS2" deste port; à direita, a predefinição "Máxima".</sub>
@@ -183,8 +185,9 @@ Este projeto é só do primeiro jogo.
 
 ## Créditos
 
-- **Port:** [pSangali](https://github.com/pSangali)
-- **Decompilação:** equipes de [sly1-decomp](https://github.com/OpenThievius/sly1-decomp) e [sly1](https://github.com/TheOnlyZac/sly1)
+- **Port para Windows:** [pSangali](https://github.com/pSangali)
+- **Código base do jogo (decompilação):** equipe OpenThievius, no projeto [sly1-decomp](https://github.com/OpenThievius/sly1-decomp)
+- **Pesquisa e documentação do jogo:** projeto [sly1](https://github.com/TheOnlyZac/sly1), de TheOnlyZac e colaboradores
 - **Bibliotecas:** [SDL3](https://github.com/libsdl-org/SDL), [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), stb, xxHash e bcdec
 - **Jogo original:** Sucker Punch Productions e Sony Interactive Entertainment, 2002
 
@@ -199,6 +202,8 @@ O código escrito para este port está sob a licença [MIT](LICENSE). Ela não v
 ## English
 
 **A native Windows port of the first Sly Cooper (PS2). No emulator.** It runs at 60 FPS with true widescreen, higher resolution, 4K textures and HD videos made on your own PC, clearer sound, mouse and keyboard, a photo mode and achievements, in English or Portuguese.
+
+This port is based on the decompilation of the game made by the **OpenThievius** team ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). The part that makes it run on Windows was written in this project.
 
 **The game is not included.** You need an `.iso` of your own US disc (**SCUS-97198**), Windows 10 or 11, and a graphics card with Vulkan.
 
