@@ -11,7 +11,8 @@
   <a href="../../releases/latest">Baixar</a> &nbsp;·&nbsp;
   <a href="#como-jogar">Como jogar</a> &nbsp;·&nbsp;
   <a href="#controles">Controles</a> &nbsp;·&nbsp;
-  <a href="#english">English</a>
+  <a href="docs/COMPILAR.md">Compilar</a> &nbsp;·&nbsp;
+  <a href="README.en.md">English</a>
 </p>
 
 > [!IMPORTANT]
@@ -40,10 +41,6 @@ Este port usa como base a decompilação do jogo feita pela equipe OpenThievius 
   <br><sub>A mesma cena, no mesmo instante. À esquerda, a predefinição "Original do PS2" deste port; à direita, a predefinição "Máxima".</sub>
 </p>
 
-<p align="center">
-  <img src="docs/img/detalhe.jpg" alt="Detalhe do Sly nos dois modos" width="100%">
-</p>
-
 ## O que tem de novo
 
 | | |
@@ -57,9 +54,7 @@ Este port usa como base a decompilação do jogo feita pela equipe OpenThievius 
 | Modo Foto | Câmera livre, zoom, brilho e cores |
 | 22 conquistas | Incluindo uma platina |
 
-Prefere como era? A predefinição "Original do PS2" desliga tudo isso de uma vez.
-
-## Galeria
+Prefere como era? A predefinição "Original do PS2" desliga as melhorias de imagem de uma vez.
 
 <table>
   <tr>
@@ -68,15 +63,7 @@ Prefere como era? A predefinição "Original do PS2" desliga tudo isso de uma ve
   </tr>
   <tr>
     <td><img src="docs/img/pantano.jpg" alt="O pântano à noite"></td>
-    <td><img src="docs/img/kunlun.jpg" alt="As montanhas nevadas"></td>
-  </tr>
-  <tr>
-    <td><img src="docs/img/vulcao.jpg" alt="A van entre rios de lava"></td>
-    <td><img src="docs/img/submarino.jpg" alt="O submarino e os caranguejos"></td>
-  </tr>
-  <tr>
     <td><img src="docs/img/binocucom.jpg" alt="Conversa no Binocucom, em português"></td>
-    <td><img src="docs/img/gales.jpg" alt="Sly na grama, na chuva"></td>
   </tr>
 </table>
 
@@ -92,7 +79,7 @@ Você precisa de: Windows 10 ou 11, uma placa de vídeo com Vulkan e a `.iso` do
 <p align="center"><img src="docs/img/launcher.jpg" alt="A tela inicial do launcher" width="80%"></p>
 
 > [!NOTE]
-> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo".
+> O Windows pode mostrar um aviso do SmartScreen, porque o programa não tem assinatura digital. Para abrir, clique em "Mais informações" e depois em "Executar assim mesmo". O SHA-256 do arquivo está nas notas da versão.
 
 ### Texturas 4K e vídeos HD (opcional)
 
@@ -137,49 +124,13 @@ Comece por uma predefinição (PC Fraco, Recomendada, Máxima ou Original do PS2
 
 Teclas e botões se trocam em Opções > Controles.
 
-## Perguntas frequentes
+## Dúvidas comuns
 
-<details>
-<summary><b>O Windows ou o antivírus avisou que o programa é desconhecido. É seguro?</b></summary>
-<br>
+**O jogo não aceita a minha ISO.** Precisa ser um arquivo `.iso` da versão americana (SCUS-97198). Discos europeus e japoneses não funcionam, nem arquivos `.bin`, `.chd` e `.cso`. Se a versão estiver certa, use Configurações > Jogo e arquivos > Conferir os arquivos para saber se a cópia está estragada.
 
-O aviso aparece porque o programa não tem assinatura digital, que é paga. Baixe só pela página de [Releases](../../releases/latest) e confira o SHA-256 que está nas notas da versão. O código está todo neste repositório.
-</details>
+**Está lento no meu PC.** Em Configurações, escolha a predefinição PC Fraco. Também vale atualizar o driver da placa de vídeo.
 
-<details>
-<summary><b>O jogo não aceita a minha ISO</b></summary>
-<br>
-
-Precisa ser um arquivo `.iso` da versão americana (SCUS-97198). Formatos como `.bin`, `.chd` e `.cso` não são lidos. Se a versão estiver certa, use Configurações > Jogo e arquivos > Conferir os arquivos para saber se a cópia está estragada.
-</details>
-
-<details>
-<summary><b>Por que a versão europeia ou japonesa não funciona?</b></summary>
-<br>
-
-As fases, os sons e os vídeos ficam em posições do disco que mudam de uma versão para a outra, e o port foi feito para as da americana.
-</details>
-
-<details>
-<summary><b>Está lento no meu PC</b></summary>
-<br>
-
-Em Configurações, escolha a predefinição PC Fraco. Também vale atualizar o driver da placa de vídeo.
-</details>
-
-<details>
-<summary><b>Funciona no Linux ou no Steam Deck?</b></summary>
-<br>
-
-Ainda não foi testado. O programa é feito para Windows 10 e 11.
-</details>
-
-<details>
-<summary><b>Vai ter Sly 2 ou Sly 3?</b></summary>
-<br>
-
-Este projeto é só do primeiro jogo.
-</details>
+**Funciona no Linux ou no Steam Deck?** Ainda não foi testado. O programa é feito para Windows 10 e 11.
 
 ## Achou um defeito?
 
@@ -198,25 +149,3 @@ Este projeto é só do primeiro jogo.
 Projeto de fã, gratuito e não oficial. *Sly Cooper* é marca da Sony Interactive Entertainment, dona do jogo original. A Sony e a Sucker Punch Productions não participam deste projeto nem o aprovam.
 
 O código escrito para este port está sob a licença [MIT](LICENSE). Ela não vale para o que é da Sony (nome, logotipo, personagens e imagens) nem para as bibliotecas de outros autores, que têm as suas próprias licenças.
-
----
-
-## English
-
-**A native Windows port of the first Sly Cooper (PS2). No emulator.** It runs at 60 FPS with true widescreen, higher resolution, 4K textures and HD videos made on your own PC, clearer sound, mouse and keyboard, a photo mode and achievements, in English or Portuguese.
-
-This game was a big part of my childhood, back in the PS2 days. I wanted to play it again on PC, in widescreen and with a cleaner picture, without losing the feel of the original.
-
-This port is based on the decompilation of the game made by the **OpenThievius** team ([sly1-decomp](https://github.com/OpenThievius/sly1-decomp)). The part that makes it run on Windows was written in this project.
-
-**The game is not included.** You need an `.iso` of your own US disc (**SCUS-97198**), Windows 10 or 11, and a graphics card with Vulkan.
-
-1. Download **`Sly.Cooper.zip`** from [**Releases**](../../releases/latest) and extract the whole folder.
-2. Put your `.iso` inside it.
-3. Open **`Sly Cooper.exe`**, pick your language and select **Play**.
-
-All 46 levels load and run at 58-60 FPS on the test PC, but nobody has played the whole campaign from start to finish yet, and AMD and Intel cards are untested. Bug reports are welcome in [Issues](../../issues).
-
-The code written for this port is under the [MIT license](LICENSE). It does not cover anything owned by Sony, or third-party libraries.
-
-Fan-made, free and unofficial. *Sly Cooper* is a trademark of Sony Interactive Entertainment. Neither Sony nor Sucker Punch Productions is affiliated with or endorses this project.
