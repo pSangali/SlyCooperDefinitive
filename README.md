@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/capa.jpg" alt="Sly Cooper and the Thievius Raccoonus: Definitive Edition, port nativo para Windows" width="100%">
+  <img src="docs/img/capa-mesa-city.jpg" alt="Sly Cooper and the Thievius Raccoonus: Definitive Edition, port nativo para Windows" width="100%">
 </p>
 
 <p align="center">
