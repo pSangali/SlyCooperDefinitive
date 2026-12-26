@@ -1,0 +1,43 @@
+name: Defeito / Bug report
+description: Algo deu errado no jogo / Something went wrong in the game
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! Não envie nem peça a ISO do jogo.
+        Thanks for helping! Do not post or ask for the game ISO.
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu? / What happened?
+      placeholder: Conte o que você fazia e o que apareceu de errado.
+    validations:
+      required: true
+  - type: input
+    id: fase
+    attributes:
+      label: Fase / Level
+      placeholder: "Ex.: Paris, na fonte / e.g. Paris, by the fountain"
+  - type: input
+    id: placa
+    attributes:
+      label: Placa de vídeo e Windows / Graphics card and Windows version
+      placeholder: "Ex.: Radeon RX 6600, Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: predefinicao
+    attributes:
+      label: Predefinição de imagem / Graphics preset
+      options: [PC Fraco, Recomendada, Máxima, Original do PS2, "Outra / Other"]
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do port / Port version
+      placeholder: "1.1"
+  - type: textarea
+    id: anexos
+    attributes:
+      label: Fotos e arquivos / Screenshots and files
+      description: Arraste para cá uma foto (F12). Se o jogo fechou, também o falhas.txt e o jogo.log, que ficam ao lado do executável. / Drag a screenshot here and, if the game crashed, falhas.txt and jogo.log.

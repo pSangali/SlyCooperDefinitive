@@ -23,6 +23,10 @@
 > [!IMPORTANT]
 > **O jogo não vem aqui.** Você precisa da imagem (`.iso`) do **seu próprio disco**, na versão americana (**SCUS-97198**). Fases, texturas, sons e vídeos são lidos dela. Não peça nem compartilhe ISOs neste repositório.
 
+<p align="center">
+  <img src="docs/img/jogo.webp" alt="Trechos do jogo: Paris, Mesa City, o pântano e o vulcão" width="80%">
+</p>
+
 ## O que é
 
 Este é um **port**: o código do jogo foi compilado para Windows, e as partes que conversavam com o PlayStation 2 (imagem, som, controle, disco e memory card) foram reescritas para o PC. A física, a câmera, as fases e os inimigos seguem a lógica do original.
@@ -129,6 +133,54 @@ Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **O
 
 Teclas e botões se trocam em **Opções > Controles**.
 
+## Perguntas frequentes
+
+<details>
+<summary><b>O Windows ou o antivírus avisou que o programa é desconhecido. É seguro?</b></summary>
+<br>
+
+O aviso aparece porque o programa não tem assinatura digital, que é paga. Baixe só pela página de [Releases](../../releases/latest) e confira o SHA-256 que está nas notas da versão. O código está todo neste repositório.
+</details>
+
+<details>
+<summary><b>O jogo não aceita a minha ISO</b></summary>
+<br>
+
+Precisa ser um arquivo `.iso` da versão **americana** (**SCUS-97198**). Formatos como `.bin`, `.chd` e `.cso` não são lidos. Se a versão estiver certa, use **Configurações > Jogo e arquivos > Conferir os arquivos** para saber se a cópia está estragada.
+</details>
+
+<details>
+<summary><b>Por que a versão europeia ou japonesa não funciona?</b></summary>
+<br>
+
+As fases, os sons e os vídeos ficam em posições do disco que mudam de uma versão para a outra, e o port foi feito para as da americana.
+</details>
+
+<details>
+<summary><b>Está lento no meu PC</b></summary>
+<br>
+
+Em **Configurações**, escolha a predefinição **PC Fraco**. Também vale atualizar o driver da placa de vídeo.
+</details>
+
+<details>
+<summary><b>Funciona no Linux ou no Steam Deck?</b></summary>
+<br>
+
+Ainda não foi testado. O programa é feito para Windows 10 e 11.
+</details>
+
+<details>
+<summary><b>Vai ter Sly 2 ou Sly 3?</b></summary>
+<br>
+
+Este projeto é só do primeiro jogo.
+</details>
+
+## Achou um defeito?
+
+[**Conte aqui**](../../issues/new/choose). Ajuda muito dizer a fase, a sua placa de vídeo e mandar uma foto (`F12`). Se o jogo fechou por erro, anexe o `falhas.txt`, que fica ao lado do executável.
+
 ## Créditos
 
 - **Port:** [pSangali](https://github.com/pSangali)
@@ -139,6 +191,8 @@ Teclas e botões se trocam em **Opções > Controles**.
 ## Aviso
 
 Projeto de fã, gratuito e não oficial. *Sly Cooper* é marca da Sony Interactive Entertainment, dona do jogo original. A Sony e a Sucker Punch Productions não participam deste projeto nem o aprovam.
+
+O código escrito para este port está sob a licença [MIT](LICENSE). Ela não vale para o que é da Sony (nome, logotipo, personagens e imagens) nem para as bibliotecas de outros autores, que têm as suas próprias licenças.
 
 ---
 
@@ -153,5 +207,7 @@ Projeto de fã, gratuito e não oficial. *Sly Cooper* é marca da Sony Interacti
 3. Open **`Sly Cooper.exe`**, pick your language and select **Play**.
 
 All 46 levels load and run at 58-60 FPS on the test PC, but nobody has played the whole campaign from start to finish yet, and AMD and Intel cards are untested. Bug reports are welcome in [Issues](../../issues).
+
+The code written for this port is under the [MIT license](LICENSE). It does not cover anything owned by Sony, or third-party libraries.
 
 Fan-made, free and unofficial. *Sly Cooper* is a trademark of Sony Interactive Entertainment. Neither Sony nor Sucker Punch Productions is affiliated with or endorses this project.

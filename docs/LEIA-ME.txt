@@ -16,6 +16,7 @@ TECLAS PADRÃO (mudam no jogo: Options > Controls)
   1 e 3 ........... L2 e R2            Enter ou Esc ...... START
   Backspace ....... SELECT             F11 ............... tela cheia
   F10 ............. Modo Foto          F12 ............... tirar foto
+  Shift esquerdo .. andar devagar      Roda do mouse ..... zoom do Binocucom
   Controles de Xbox, PlayStation e Switch também funcionam.
 
 IMAGEM
@@ -58,6 +59,8 @@ CONQUISTAS
 SOM
   Volumes da música, dos efeitos e das falas, de 0 a 10: "Som e idioma", na primeira tela, ou
   Options > Volume, dentro do jogo. O som dos vídeos da história segue o volume das falas.
+  Som Nítido ............ ligado, música, falas e efeitos têm mais agudos e menos chiado;
+                          desligado, é o som abafado do PS2
 
 INÍCIO
   Para o jogo abrir direto, ponha "Abrir por esta tela" em "Não". Para ela voltar, segure Shift
@@ -74,6 +77,8 @@ ARQUIVOS DESTA PASTA
   falhas.txt ...... o que aconteceu, se o jogo fechou por erro
 
 SE ALGO PARECER ERRADO
+  Conte o que houve em https://github.com/pSangali/SlyCooperDefinitive/issues
+  Se o jogo fechou por erro, mande junto o arquivo falhas.txt.
   Controle: Configurações > Controles > "Testar o controle" mostra cada botão e a vibração.
   Configurações > Jogo e arquivos > "Conferir os arquivos" lê o disco, as texturas e os vídeos e
   diz se há algum estragado. "Restaurar o padrão" volta todas as configurações, sem tocar nos saves.

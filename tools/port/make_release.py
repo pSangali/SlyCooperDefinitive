@@ -54,7 +54,8 @@ parts = [
      "Sucker Punch Productions participam ou aprovam. As imagens, os sons, os vídeos e as fases não vêm aqui: saem do disco de quem joga, que\n"
      "precisa ter o seu.\n\n"
      "Fan-made, free and unofficial. Sly Cooper is a trademark of Sony Interactive Entertainment, which owns the original game; neither it nor\n"
-     "Sucker Punch Productions is affiliated with or endorses this project. You need your own game disc."),
+     "Sucker Punch Productions is affiliated with or endorses this project. You need your own game disc.\n\n"
+     "O código escrito para este port está sob a licença abaixo. Ela não vale para o que é da Sony: nome, logotipo, personagens e imagens.\n\n" + text("LICENSE")),
     ("Decompilação do jogo (sly1-decomp e sly1): CC0 1.0", "O texto da licença: https://creativecommons.org/publicdomain/zero/1.0/legalcode\n"
      "Ela cobre o trabalho de quem escreveu a decompilação, não o jogo original."),
     ("SDL3", text("third_party/SDL3/LICENSE.txt")),
