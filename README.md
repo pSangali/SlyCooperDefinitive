@@ -17,7 +17,6 @@
   <a href="../../releases/latest"><b>⬇️ Baixar</b></a> &nbsp;·&nbsp;
   <a href="#como-jogar">Como jogar</a> &nbsp;·&nbsp;
   <a href="#controles">Controles</a> &nbsp;·&nbsp;
-  <a href="#como-funciona">Como funciona</a> &nbsp;·&nbsp;
   <a href="#compilar">Compilar</a> &nbsp;·&nbsp;
   <a href="#english">English</a>
 </p>
@@ -127,25 +126,6 @@ Comece por uma predefinição (**PC Fraco**, **Recomendada**, **Máxima** ou **O
 | Tela cheia | `F11` | |
 
 Teclas e botões se trocam em **Opções > Controles**.
-
-## Como funciona
-
-```mermaid
-flowchart LR
-    ISO["💿 Sua ISO<br>fases, sons, vídeos"] --> L["Leitor do disco"]
-    D["Código do jogo<br>(decompilação)"] --> P["Port"]
-    L --> P
-    P --> V["🖥️ Imagem<br>GS e VU1 → Vulkan"]
-    P --> A["🔊 Som<br>SPU2 e 989snd → SDL3"]
-    P --> C["🎮 Controle, mouse<br>e saves em arquivo"]
-```
-
-- **Código do jogo:** vem da decompilação [sly1-decomp](https://github.com/OpenThievius/sly1-decomp). Ela não é copiada para cá: `tools/port/prepare_decomp.py` a adapta na hora de compilar.
-- **Imagem:** o chip gráfico (GS) foi refeito em Vulkan, e os microprogramas da VU1 são traduzidos para o processador do PC.
-- **Som:** sequências, bancos, reverb e vozes seguem o comportamento do driver original.
-- **32 bits:** o programa é de 32 bits de propósito, porque os dados das fases têm ponteiros desse tamanho.
-
-Mais detalhes em [Arquitetura técnica](docs/TECHNICAL_ARCHITECTURE.md) e [Engenharia reversa](docs/REVERSE_ENGINEERING.md).
 
 ## Compilar
 
